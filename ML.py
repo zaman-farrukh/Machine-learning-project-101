@@ -87,4 +87,40 @@ model.fit(X_train_scaled, y_train)
 print("Model Trained Successfully!")
 
 
+# STEP 7 => MODEL EVALUATION & REAL WORLD PREDICTION
+y_predict = model.predict(X_test_scaled)
+
+mae = mean_absolute_error(y_test, y_predict)
+r2 = r2_score(y_test, y_predict)
+
+print(f"Average Error (MAE): {mae:.2f} Lakhs")
+print(f"Accuracy Score (R2): {r2 * 100:.1f}%")
+
+
+# Visualize Actual vs Predicted Prices
+plt.figure(figsize=(8,4))
+plt.scatter(y_test, y_predict, color="green", s=80, label="Test Predictions")
+plt.plot([y.min(), y.max()], [y.min(), y.max()], "k--", lw=2, label="Perfect Prediction Line")
+plt.title("Step 7 Evaluation: Actual vs. Predicted House Prices")
+plt.xlabel("Actual Price (Lakhs)")
+plt.ylabel("Predicted Price (Lakhs)")
+plt.legend()
+plt.grid(True)
+# plt.show()
+
+new_house = pd.DataFrame([[12, 4, 0, 0]], columns=X.columns)
+new_house_scaled = scaler.transform(new_house)
+predicted_price = model.predict(new_house_scaled)[0]
+
+print(f"\nPREDICTION: A 12-Marla, 4-Bed house in Islamabad is estimated at: {predicted_price:.2f} PKR Lakhs")
+
+
+
+
+
+
+
+
+
+
 
