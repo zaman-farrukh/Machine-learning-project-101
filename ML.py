@@ -63,10 +63,28 @@ print("Cleaned & Encoded Data")
 X = df_clean.drop("Price_Lakhs", axis=1)
 y = df_clean['Price_Lakhs']
 
-print(f"X values: ${X}")
-print(f"Y values: ${y}")
+
+# print(f"X values: ${X}")
+# print(f"Y values: ${y}")
+
+# Hold back 20% of data as a "Final Exam" the model has never seen before
+X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.2, random_state=42)
+print(f"Data Split: Training Rows: {len(X_train)} | Testing Rows: {X_test}")
+
+# STEP 5 => FEATURE SCALING (Mean & Std Deviation)
+
+# IMPORTANT: Fit ONLY on training data so test data doesn't leak informationl
+
+# StandardScaler is a preprocessing tool from scikit-learn that transforms your numerical features so they have a mean of 0 and a standard deviation of 1 (a process called standardization or z-score normalization).
+scaler = StandardScaler()
+X_train_scaled = scaler.fit_transform(X_train)
+X_test_scaled = scaler.fit_transform(X_test)
 
 
+# STEP 6 => MODEL TRAINING
+model = LinearRegression()
+model.fit(X_train_scaled, y_train)
+print("Model Trained Successfully!")
 
 
 
